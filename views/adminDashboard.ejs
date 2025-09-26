@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - WanderWay</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+    h2, h3 { color: #333; }
+    form input, form button { padding: 8px; margin: 5px; }
+    .hotel-list { margin-top: 20px; }
+    .hotel-item {
+      background: white; padding: 12px; margin-bottom: 10px;
+      border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hotel-item span { font-weight: bold; }
+    .hotel-item form { display: inline; }
+    .delete-btn { background: crimson; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 5px; }
+    .delete-btn:hover { background: darkred; }
+  </style>
+</head>
+<body>
+  <h2>Welcome Admin, <%= admin.username %></h2>
+  <a href="/admin/logout">Logout</a>
+
+  <h3>Add a Hotel</h3>
+  <form action="/admin/hotels" method="POST">
+    <input type="text" name="name" placeholder="Hotel Name" required>
+    <input type="text" name="location" placeholder="Location" required>
+    <input type="number" name="price" placeholder="Price" required>
+    <button type="submit">Add Hotel</button>
+  </form>
+
+  <h3>Manage Hotels</h3>
+  <div class="hotel-list">
+    <% if (hotels && hotels.length > 0) { %>
+      <% hotels.forEach(hotel => { %>
+        <div class="hotel-item">
+          <div>
+            <span><%= hotel.name %></span> — <%= hotel.location %> — $<%= hotel.price %>
+          </div>
+          <form action="/admin/hotels/delete/<%= hotel._id %>" method="POST">
+            <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p>No hotels added yet.</p>
+    <% } %>
+  </div>
+</body>
+</html>
